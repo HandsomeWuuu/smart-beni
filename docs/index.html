@@ -2,19 +2,20 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beni 自由探索导航 · 真机回放</title>
+<title>Smart Beni · 真机回放</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#161321;color:#f5f2fc;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
-main{max-width:1100px;margin:4vh auto;padding:0 20px}h1{font-size:clamp(26px,4vw,44px);letter-spacing:-.04em;margin:.4em 0}video{display:block;width:100%;background:#100e16;border-radius:12px}
+main{max-width:1100px;margin:4vh auto;padding:0 20px}h1{font-size:clamp(26px,4vw,44px);letter-spacing:-.04em;margin:.4em 0}p{margin:0 0 1.2em;color:#e2d8ff}video{display:block;width:100%;background:#100e16;border-radius:12px}
 nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}button,a{font:inherit;color:#e2d8ff}button{cursor:pointer;background:#2d253b;border:1px solid #5a486e;border-radius:7px;padding:6px 12px} a{margin-right:12px}
 </style>
 <main>
-<h1>Beni 自由探索导航</h1>
+<h1>Smart Beni</h1>
+<p>扔掉你的遥控器和人物跟随，让 Beni 自主探索！</p>
 <video id="film" controls playsinline preload="metadata" poster="media/replay.jpg" src="media/Beni-Explorer-v5.mp4" aria-label="Beni 导航真机回放，普通话讲解"></video>
 <nav aria-label="视频章节">
 <button data-time="18.6">00:19 完整任务</button><button data-time="31.9">00:32 预测轨迹</button><button data-time="39.45">00:39 单次响应</button><button data-time="53.05">00:53 SDK 动作</button><button data-time="61.05">01:01 执行回报</button>
 </nav>
-<a href="https://github.com/HandsomeWuuu/beni-navigation-studio">项目与路线图</a><a download href="media/Beni-Explorer-v5.mp4">下载 MP4</a>
+<a href="https://github.com/HandsomeWuuu/smart-beni">项目与路线图</a><a download href="media/Beni-Explorer-v5.mp4">下载 MP4</a>
 </main>
 <script>
 const film=document.querySelector('video');
