@@ -1,0 +1,76 @@
+{
+  "project": "Beni 自由探索导航 · V5",
+  "accessedAt": "2026-12-06",
+  "assets": [
+    {
+      "id": "field",
+      "role": "physical product in field footage",
+      "localPath": "public/footage/field.mp4",
+      "sourceUrl": "user-provided://20261206-153632",
+      "sourceType": "user-provided-original",
+      "verifiedAgainst": "User-supplied third-person office navigation recording",
+      "rightsNote": "Supplied by the user for this local film. Sound from the office has been omitted.",
+      "authenticity": "verified"
+    },
+    {
+      "id": "onboard",
+      "role": "recorded Beni camera output",
+      "localPath": "public/footage/onboard.mp4",
+      "sourceUrl": "user-provided://navigation-recording-49867b5a",
+      "sourceType": "user-provided-original",
+      "verifiedAgainst": "Actual local navigation archive recorded on 2026-12-04",
+      "rightsNote": "Local user-session recording. It is shown separately from the third-person clip.",
+      "authenticity": "verified"
+    },
+    {
+      "id": "task",
+      "role": "product workflow capture",
+      "localPath": "public/footage/task.png",
+      "sourceUrl": "user-provided://local-navigation/task-controls",
+      "sourceType": "user-provided-original",
+      "verifiedAgainst": "Screenshot of the working local dashboard while entering an example goal",
+      "rightsNote": "Captured from the user's navigation project.",
+      "authenticity": "verified"
+    },
+    {
+      "id": "round",
+      "role": "product round and trajectory capture",
+      "localPath": "public/footage/round.png",
+      "sourceUrl": "user-provided://local-navigation/round-5",
+      "sourceType": "user-provided-original",
+      "verifiedAgainst": "Screenshot of round 5 in local archive 49867b5a",
+      "rightsNote": "Captured from the user's navigation project.",
+      "authenticity": "verified"
+    },
+    {
+      "id": "history",
+      "role": "product history capture",
+      "localPath": "public/footage/history.png",
+      "sourceUrl": "user-provided://local-navigation/history",
+      "sourceType": "user-provided-original",
+      "verifiedAgainst": "Screenshot of the genuine post-run viewer",
+      "rightsNote": "Captured from the user's navigation project.",
+      "authenticity": "verified"
+    },
+    {
+      "id": "replay-record",
+      "role": "actual archived prediction and SDK output",
+      "localPath": "replay-record.json",
+      "sourceUrl": "user-provided://navigation-archive-49867b5a",
+      "sourceType": "user-provided-original",
+      "verifiedAgainst": "Two local archive JSON files from the six-round 2026-12-04 15:50 task",
+      "rightsNote": "Local numeric predictions, SDK plans and reported execution. Replay uses the archived run start to estimate time alignment.",
+      "authenticity": "verified"
+    },
+    {
+      "id": "field-end",
+      "role": "third-person reel end frame",
+      "localPath": "public/footage/field-end.jpg",
+      "sourceUrl": "user-provided://20261206-153632",
+      "sourceType": "user-provided-original",
+      "verifiedAgainst": "Still extracted from the end of the user-supplied third-person recording",
+      "rightsNote": "A still of the user-provided footage, held after this view completes.",
+      "authenticity": "verified"
+    }
+  ]
+}

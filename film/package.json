@@ -1,0 +1,36 @@
+{
+  "name": "beni-navigation-film",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "scripts": {
+    "studio": "remotion studio remotion/beni-promo.jsx",
+    "render:layers": "remotion render remotion/beni-promo.jsx BeniExplorerGuidedLayers out/Beni-Explorer-v5-layers.mp4 --codec=h264 --crf=17"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@remotion/cli": "4.0.438",
+    "@remotion/media-utils": "4.0.438",
+    "@remotion/studio": "4.0.438",
+    "@remotion/tailwind-v4": "4.0.438",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.438",
+    "tailwindcss": "^4.1.4"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.24.1",
+    "@eslint/js": "^9.22.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "eslint": "^9.22.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0"
+  }
+}

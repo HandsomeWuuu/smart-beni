@@ -1,0 +1,257 @@
+{
+  "entries": [
+    {
+      "key": "app/cmd/rc/joystick",
+      "group": "rc",
+      "title": "遥控摇杆指令",
+      "direction": "send",
+      "fields": [
+        {
+          "name": "joystick",
+          "type": "u64",
+          "tag": 1,
+          "hint": "64 位位域，具体分配见下表。"
+        }
+      ],
+      "reply": null,
+      "timeout": 5,
+      "header": false,
+      "notes": [
+        "遥控摇杆指令。由SDK向机器人发布；具体参数与操作限制见下表。",
+        "查看 Camera 模式与动作适用条件",
+        "编码示例（仅用于校验序列化） data.joystick = 1000 ，整个 Protobuf header 必须省略，空 header 也会被固件拒绝。",
+        "以上字节是完整 Protobuf 载荷。Zenoh key、encoding 和 16 字节会话 attachment 另行设置。",
+        "遥控摇杆指令",
+        "flip_cmd（bit 51–53）的字段值：0 无动作，1 前空翻，2 后空翻，3 左空翻，4 右空翻。空翻单独触发，jump_cmd 和 jump_mode 均填 0。普通跳将 jump_cmd（bit 50）置 1，jump_mode（bit 62）填 0；立定跳远在同一帧把两位置 1。立定跳远要求期望及实际平移速率均小于 0.1 m/s，否则按普通跳处理。",
+        "建议以 50 Hz 发送控制消息，每次按下触发一次，忽略键盘长按重复事件。跳跃连续 10 帧置位，第 11 帧清零；空翻连续 9 帧保持方向，第 10 帧清零。只改动作位，保留其余摇杆状态；设备可能在收到前几帧时就执行动作。相机任务接受手动跳跃后冷却约 0.42 秒，空翻后约 2.5 秒；冷却期间的新动作不会排队。"
+      ]
+    },
+    {
+      "key": "device/status/robot/status",
+      "group": "robot",
+      "title": "机器人运动状态",
+      "direction": "receive",
+      "fields": [
+        {
+          "name": "robot_state",
+          "type": "u8",
+          "tag": 1,
+          "hint": "机身状态：0=释放/未驱动，1=正在起身，2=正在收纳，3=活动状态；仍须结合暂停及故障状态判断能否运动。"
+        },
+        {
+          "name": "velocity",
+          "type": "i16",
+          "tag": 2,
+          "hint": "速度 cm/s (m/s = /100.0)"
+        },
+        {
+          "name": "trip_odom_dis",
+          "type": "f32",
+          "tag": 3,
+          "hint": "累计里程 m"
+        },
+        {
+          "name": "obstacle_dis",
+          "type": "u16",
+          "tag": 4,
+          "hint": "最近障碍距离 cm (0xFFFF 无效)"
+        },
+        {
+          "name": "pitch_angle",
+          "type": "i16",
+          "tag": 5,
+          "hint": "机身俯仰角，单位0.1度。"
+        },
+        {
+          "name": "gimbal_angle",
+          "type": "i16",
+          "tag": 6,
+          "hint": "云台角 0.1度"
+        },
+        {
+          "name": "roll_angle",
+          "type": "i16",
+          "tag": 7,
+          "hint": "机身横滚角，单位0.1度。"
+        },
+        {
+          "name": "height",
+          "type": "u8",
+          "tag": 8,
+          "hint": "高度 0.1cm"
+        },
+        {
+          "name": "sport_mode",
+          "type": "u8",
+          "tag": 9,
+          "hint": "当前运动模式编号，按设备运动模式定义解释。"
+        },
+        {
+          "name": "abnormal_flags",
+          "type": "u32",
+          "tag": 10,
+          "hint": "机身异常标志位；0表示本字段未报告异常，完整故障状态仍通过故障接口获取。"
+        },
+        {
+          "name": "session_odom_dis",
+          "type": "f32",
+          "tag": 11,
+          "hint": "起身里程，单位 m。"
+        }
+      ],
+      "reply": null,
+      "timeout": 5,
+      "header": true,
+      "notes": [
+        "机器人运动状态"
+      ]
+    },
+    {
+      "key": "device/status/scheduler/status",
+      "group": "scheduler",
+      "title": "设备任务与运动状态",
+      "direction": "receive",
+      "fields": [
+        {
+          "name": "current_mode",
+          "type": "u8",
+          "tag": 1,
+          "hint": "当前生效的任务编号；本手册中的1=相机、3=宠物。未列出的值不应按已知任务推断。"
+        },
+        {
+          "name": "sub_mode",
+          "type": "u8",
+          "tag": 2,
+          "hint": "当前任务的子模式。相机任务：0=手动，1=聚焦，2=跟随；其他任务按各自定义解释。"
+        },
+        {
+          "name": "request_source",
+          "type": "u8",
+          "tag": 3,
+          "hint": "模式请求来源：0=客户端，1=遥控器，2=语音，3=设备自主行为，4=安全处理。"
+        },
+        {
+          "name": "is_locked",
+          "type": "u8",
+          "tag": 4,
+          "hint": "姿态锁定状态：0=已起身，1=未起身、过渡中或异常；表示实际状态，不是上一次按键意图。"
+        },
+        {
+          "name": "is_paused",
+          "type": "u8",
+          "tag": 5,
+          "hint": "当前暂停状态：0=正常，1=暂停。"
+        },
+        {
+          "name": "timestamp_ns",
+          "type": "u64",
+          "tag": 6,
+          "hint": "状态生成的单调时间戳，单位纳秒。"
+        },
+        {
+          "name": "sub_mode_state",
+          "type": "u8 [14]",
+          "tag": 7,
+          "hint": "当前任务与子模式的14字节扩展状态，具体布局见任务请求中的对应说明；第14字节（下标13）保留为0。"
+        },
+        {
+          "name": "ego_active",
+          "type": "u8",
+          "tag": 8,
+          "hint": "当前是否处于设备自主互动状态：0=否，1=是；不等同于任务编号。"
+        },
+        {
+          "name": "obstacle_avoidance_flags",
+          "type": "u8",
+          "tag": 9,
+          "hint": "避障状态位：bit0=请求避障，bit1=避障实际生效，bit2=用户控制已介入，bit3=支持四状态表示，bit4–7保留为0。"
+        }
+      ],
+      "reply": null,
+      "timeout": 5,
+      "header": true,
+      "notes": [
+        "查看各 mission_id 对应的 sub_mode 取值表",
+        "查看 Camera 模式与动作适用条件",
+        "设备任务与运动状态"
+      ]
+    },
+    {
+      "key": "app/cmd/vt/sdk_preview_req",
+      "group": "vt",
+      "title": "查询或设置当前 SDK 会话的预览开关，不改变运动控制",
+      "direction": "send",
+      "fields": [
+        {
+          "name": "version",
+          "type": "u8",
+          "tag": 1,
+          "hint": "预览协议版本：1 仅主摄，2 支持双路。"
+        },
+        {
+          "name": "operation",
+          "type": "u8",
+          "tag": 2,
+          "hint": "0=查询当前预览开关，1=设置预览开关。"
+        },
+        {
+          "name": "enabled",
+          "type": "u8",
+          "tag": 3,
+          "hint": "operation=1 时：0=关闭，1=开启；查询时填0。"
+        },
+        {
+          "name": "session_id",
+          "type": "u8 [16]",
+          "tag": 4,
+          "hint": "当前控制连接的16字节会话ID，取 beni/session 载荷前16字节；重连后须重新获取。"
+        },
+        {
+          "name": "stream_mask",
+          "type": "u8",
+          "tag": 5,
+          "hint": "版本 2 视频开关，位 0 主摄、位 1 双目"
+        }
+      ],
+      "reply": "device/cmd/vt/sdk_preview_rsp",
+      "timeout": 3.0,
+      "header": true,
+      "notes": [
+        "版本 1 控制主摄。版本 2 按 stream_mask 控制主摄和双目拼接流，0 全关、1 主摄、2 双目、3 双路。"
+      ]
+    },
+    {
+      "key": "device/cmd/vt/sdk_preview_rsp",
+      "group": "vt",
+      "title": "当前会话的预览开关响应",
+      "direction": "receive",
+      "fields": [
+        {
+          "name": "ret_code",
+          "type": "u8",
+          "tag": 1,
+          "hint": "0 成功，1 会话无效或轨道未就绪，2 参数无效，3 双目未开放。"
+        },
+        {
+          "name": "enabled",
+          "type": "u8",
+          "tag": 2,
+          "hint": "设备确认的当前预览开关：0=关闭，1=开启；仅成功响应有效。"
+        },
+        {
+          "name": "stream_mask",
+          "type": "u8",
+          "tag": 3,
+          "hint": "版本 2 视频开关，位 0 主摄、位 1 双目"
+        }
+      ],
+      "reply": null,
+      "timeout": 5,
+      "header": true,
+      "notes": [
+        "成功时按 stream_mask 确认各路开关，旧版通过 enabled 确认主摄。"
+      ]
+    }
+  ],
+  "types": {}
+}

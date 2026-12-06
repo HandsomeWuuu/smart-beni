@@ -1,0 +1,15 @@
+{
+  "fps": 30,
+  "durationSeconds": 30,
+  "maxOverlapFrames": 12,
+  "shots": [
+    {"id":"hook","startFrame":0,"endFrame":108,"visualOwner":"field"},
+    {"id":"intent","startFrame":108,"endFrame":218,"visualOwner":"task"},
+    {"id":"agent","startFrame":218,"endFrame":323,"visualOwner":"archived task instruction"},
+    {"id":"trajectory","startFrame":323,"endFrame":442,"visualOwner":"round"},
+    {"id":"execute","startFrame":442,"endFrame":549,"visualOwner":"field"},
+    {"id":"loop","startFrame":549,"endFrame":658,"visualOwner":"onboard"},
+    {"id":"review","startFrame":658,"endFrame":800,"visualOwner":"history"},
+    {"id":"close","startFrame":800,"endFrame":900,"visualOwner":"field"}
+  ]
+}

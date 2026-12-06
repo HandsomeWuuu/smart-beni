@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2f8">
+  <title>BENI · 视觉导航</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/replay.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="mast" href="#live" aria-label="BENI 导航工作台">
+    <span class="face" aria-hidden="true"></span><span><strong>BENI</strong><small>导航工作台</small></span>
+  </a>
+  <nav class="view-nav" aria-label="工作台视图">
+    <a id="tab-live" href="#live" aria-current="page">导航任务</a>
+    <a id="tab-history" href="#history">任务历史 <span id="history-count" hidden></span></a>
+  </nav>
+  <div class="top-actions">
+    <span id="health" class="chip">正在连接</span>
+    <button id="open-connection" type="button">连接 BENI</button>
+    <button id="stop" type="button" disabled>停止导航</button>
+  </div>
+</header>
+
+<main id="workbench" data-view="live">
+  <div class="title">
+    <div>
+      <h1 id="page-title">视觉导航</h1>
+      <p id="page-description">看实时主摄、设定任务，并检查每轮预测和执行。</p>
+    </div>
+    <a class="mobile-settings" href="#mission">任务设置</a>
+  </div>
+
+  <div class="workspace">
+    <aside id="history-library" class="panel history-library" aria-labelledby="library-title" hidden>
+      <div class="section-head"><h2 id="library-title">运行记录</h2><span id="library-count"></span></div>
+      <div id="run-list"></div>
+      <p id="history-empty">任务结束后，主摄取帧、轨迹与执行回报会出现在这里。</p>
+    </aside>
+    <div class="main-column">
+      <section id="live-camera" class="panel live-camera" aria-labelledby="live-camera-title">
+        <div class="section-head"><div><h2 id="live-camera-title">实时主摄</h2><p id="camera-state" role="status">等待连接 BENI</p></div>
+          <button id="camera-retry" type="button" hidden>重新开启主摄</button>
+        </div>
+        <div class="live-viewport">
+          <img id="live-frame" alt="BENI 主摄实时画面" hidden>
+          <div id="live-empty" class="live-empty">
+            <div class="viewfinder" aria-hidden="true"><i></i></div>
+            <strong id="live-empty-title">等待 BENI 接入</strong>
+            <p id="live-empty-text">连接后即可查看主摄画面。</p>
+            <button id="camera-connect" type="button">连接 BENI</button>
+          </div>
+        </div>
+      </section>
+      <section id="run-overview" class="panel run-overview" aria-labelledby="history-goal" hidden>
+        <div class="run-intro">
+          <div class="run-meta"><span id="history-date"></span><span id="history-planner"></span><span id="history-status" class="run-badge"></span></div>
+          <h2 id="history-goal"></h2>
+          <p id="history-summary" role="status"></p>
+        </div>
+        <dl class="run-stats">
+          <div><dt>执行轮次</dt><dd id="history-rounds">—</dd></div>
+          <div><dt>平均模型耗时</dt><dd id="history-inference">—</dd></div>
+          <div><dt>已执行轨迹点 / 动作</dt><dd id="history-executed">—</dd></div>
+        </dl>
+      </section>
+      <section class="viewer panel" id="rounds" aria-labelledby="rounds-title">
+        <div class="section-head">
+          <div><h2 id="rounds-title">逐轮执行</h2><p id="round-position">启动任务后，按轮查看预测和执行</p></div>
+          <div id="round-controls" class="round-controls" hidden>
+            <button id="round-prev" type="button">上一轮</button>
+            <select id="round-picker" aria-label="跳到指定轮次"></select>
+            <button id="round-next" type="button">下一轮</button>
+            <button id="round-live" type="button" aria-pressed="true">跟随最新</button>
+          </div>
+        </div>
+        <div id="timeline-tools" class="timeline-tools" hidden>
+          <label for="round-scrub">回放进度</label>
+          <input id="round-scrub" type="range" min="0" max="0" value="0" step="1">
+          <output id="round-elapsed" for="round-scrub">00:00</output>
+        </div>
+        <nav id="round-strip" class="round-strip" aria-label="执行轮次" hidden></nav>
+
+        <div class="stage">
+          <section class="stage-camera" aria-label="所选轮次相机画面">
+            <div class="stage-header"><h3>BENI 主摄</h3><span id="frame">待取帧</span></div>
+            <div class="camera-viewport">
+              <img id="round-frame" alt="所选轮次的主摄输入画面" hidden>
+              <div id="round-empty" class="camera-empty"><span aria-hidden="true"></span><p>等待导航输入帧</p></div>
+            </div>
+          </section>
+          <section class="stage-trajectory" aria-labelledby="round-model-title">
+            <div class="stage-header"><h3 id="round-model-title">预测轨迹</h3><span id="round-model-source">机身坐标 · m</span></div>
+            <canvas id="round-path" aria-label="前方朝上，左方朝左，暖色箭头为目标朝向"></canvas>
+            <div id="round-agent" class="round-agent" hidden>
+              <strong id="round-agent-action"></strong>
+              <p id="round-agent-target"></p>
+              <p id="round-agent-evidence"></p>
+            </div>
+            <p id="round-model">等待模型返回</p>
+          </section>
+        </div>
+
+        <div id="round-detail" hidden>
+          <div class="round-report">
+            <div class="round-action"><span>SDK 执行</span><strong id="round-action"></strong><p id="round-reason"></p></div>
+            <div class="round-metric"><span id="round-delivered-label">下发点数</span><strong id="round-delivered">—</strong></div>
+            <div class="round-metric"><span>执行耗时</span><strong id="round-duration">—</strong></div>
+            <div class="round-metric"><span>里程回报</span><strong id="round-distance">—</strong></div>
+          </div>
+          <div class="round-notes"><p id="round-sticks"></p><p id="round-result"></p></div>
+          <details id="round-waypoint-data" class="round-data">
+            <summary>轨迹点与 SDK 指令</summary>
+            <div class="waypoint-scroll"><table>
+              <thead><tr><th scope="col">点</th><th scope="col">预测时刻</th><th scope="col">前进（m）</th><th scope="col">向左（m）</th><th scope="col">偏航（°）</th><th scope="col">SDK 前后</th><th scope="col">SDK 转向</th><th scope="col">执行时长</th></tr></thead>
+              <tbody id="waypoints"></tbody>
+            </table></div>
+            <pre id="round-raw" hidden></pre>
+          </details>
+          <div class="round-input"><strong id="round-instruction-label">本轮发给 LightNav 的指令</strong><p id="round-instruction"></p></div>
+        </div>
+      </section>
+
+      <section id="replay" class="panel replay" aria-labelledby="replay-title" hidden>
+        <div class="section-head">
+          <div><h2 id="replay-title">多视角回放</h2><p id="replay-note">选择轮次可定位到对应画面。</p></div>
+          <div class="replay-tools">
+            <a id="history-video" class="subtle-button" href="#" download hidden>下载主摄</a>
+            <button id="third-add" type="button">添加第三视角</button>
+            <input id="third-file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
+          </div>
+        </div>
+        <p id="third-feedback" class="replay-feedback" role="status" hidden></p>
+        <div class="replay-grid">
+          <div>
+            <h3>BENI 主摄录像</h3>
+            <video id="replay-main" controls playsinline preload="metadata" hidden></video>
+            <p id="replay-main-empty">这趟任务没有录制主摄视频，仍可查看上方各轮输入帧。</p>
+          </div>
+          <div>
+            <h3>第三视角</h3>
+            <video id="replay-third" controls playsinline preload="metadata" muted hidden></video>
+            <p id="replay-third-empty">可以添加现场拍摄的视频，与主摄并排回看。</p>
+          </div>
+        </div>
+        <div id="replay-sync" class="replay-sync" hidden>
+          <label><input id="sync-videos" type="checkbox" checked> 跟随主摄播放</label>
+          <label for="third-offset">主摄 00:00 对应第三视角第 <input id="third-offset" type="number" step="0.1" value="0"> 秒</label>
+        </div>
+      </section>
+
+      <details class="panel activity" id="activity">
+        <summary>任务步骤与事件日志</summary>
+        <div class="activity-body">
+          <div><h3>导航步骤</h3><ol id="steps"></ol></div>
+          <div id="log" role="log"><p>启动后记录任务状态。</p></div>
+        </div>
+      </details>
+    </div>
+
+    <aside class="mission panel" id="mission" aria-labelledby="mission-title">
+      <div class="section-head"><div><h2 id="mission-title">任务控制</h2><p>选择模式并输入目标</p></div></div>
+      <div id="run-status" class="run-status">
+        <strong id="phase" role="status">等待启动</strong>
+        <p id="previous-outcome" hidden></p>
+        <p id="run-goal" hidden></p>
+      </div>
+      <div class="posture-control" id="posture-control" hidden>
+        <div><strong>机身状态</strong><p id="posture-state" role="status">等待机身回报</p><p id="chassis-speed" hidden></p></div>
+        <button id="posture-action" type="button" disabled>起身</button>
+      </div>
+      <fieldset>
+        <legend>运行方式</legend>
+        <div class="mode-group">
+          <label class="mode"><input type="radio" name="mode" value="observe" checked><b>真机观察</b></label>
+          <label class="mode"><input type="radio" name="mode" value="drive"><b>真机导航</b></label>
+        </div>
+      </fieldset>
+
+      <fieldset id="task-options">
+        <legend>任务选项</legend>
+        <label id="record-control" class="toggle"><input id="record-run" type="checkbox"><span><strong>全程录制</strong><small>保存 BENI 主摄视频到本机</small></span></label>
+        <label id="avoidance-control" class="toggle" hidden><input id="vehicle-avoidance" type="checkbox" checked><span><strong>车载避障</strong><small id="telemetry">等待设备状态</small></span></label>
+        <label id="ack" class="toggle" hidden><input id="confirm" type="checkbox"><span><strong>确认可启动真机</strong><small>主摄朝前，手柄和编舞已停止</small></span></label>
+      </fieldset>
+
+      <div id="record-status" class="record-status" role="status" hidden><span id="record-state"></span><a id="record-download" href="#" download hidden>下载 MP4</a></div>
+
+      <div class="input-lanes">
+        <div class="lane-tabs" role="tablist" aria-label="控制方案">
+          <button id="tab-agent" type="button" role="tab" aria-selected="true" aria-controls="lane-agent">Agent + NAV</button>
+          <button id="tab-direct" type="button" role="tab" aria-selected="false" aria-controls="lane-direct" tabindex="-1">直测 NAV</button>
+          <button id="tab-agent_only" type="button" role="tab" aria-selected="false" aria-controls="lane-agent_only" tabindex="-1">纯 Agent</button>
+        </div>
+        <div class="input-lane" id="lane-agent" role="tabpanel" aria-labelledby="tab-agent">
+          <div class="goal-label"><label for="goal">总任务</label><button id="exit-goal" type="button">填入出屋目标</button></div>
+          <textarea id="goal" maxlength="400" rows="3" placeholder="例如：找到通往室外的门，穿过后停下。"></textarea>
+          <button id="start-agent" class="start" type="button" aria-describedby="start-agent-reason" disabled>Agent 规划并观察</button>
+          <p id="start-agent-reason" class="start-reason" hidden></p>
+        </div>
+        <div class="input-lane" id="lane-direct" role="tabpanel" aria-labelledby="tab-direct" hidden>
+          <div class="goal-label"><label for="nav-goal">发给 LightNav 的指令</label></div>
+          <textarea id="nav-goal" maxlength="400" rows="3" placeholder="例如：Follow the aisle and stop at the corner."></textarea>
+          <button id="start-direct" class="start" type="button" aria-describedby="start-direct-reason" disabled>直测 NAV 并观察</button>
+          <p id="start-direct-reason" class="start-reason" hidden></p>
+        </div>
+        <div class="input-lane" id="lane-agent_only" role="tabpanel" aria-labelledby="tab-agent_only" hidden>
+          <div class="goal-label"><label for="agent-only-goal">导航目标</label></div>
+          <textarea id="agent-only-goal" maxlength="400" rows="3" placeholder="例如：找到茶水间，在门前停下。"></textarea>
+          <button id="start-agent_only" class="start" type="button" aria-describedby="start-agent_only-reason" disabled>纯 Agent 并观察</button>
+          <p id="start-agent_only-reason" class="start-reason" hidden></p>
+        </div>
+      </div>
+      <p id="privacy" class="hint">启动后会将主摄画面与指令发送给 LightNav。</p>
+      <p id="goal-help" class="hint" hidden>编辑会保存为草稿，停止当前任务后可重新启动。</p>
+      <details class="stop-rules">
+        <summary>执行限制与停止条件</summary>
+        <ul>
+          <li>每轮执行本轮轨迹或 Agent 动作，松杆后再取新画面。</li>
+          <li>控制模型发出停止信号时结束当前任务或子任务。真机观察只看一帧。每个子任务最多 500 轮，整趟最多 60 分钟。</li>
+          <li>预测过期或画面明显变化时重新取帧。连续三轮取不到可用轨迹或没有位移回报时中止。</li>
+          <li>点击「停止导航」、按 Esc，或离开启动任务的页面时停止。</li>
+        </ul>
+      </details>
+    </aside>
+  </div>
+</main>
+<dialog id="connection-dialog" aria-labelledby="connection-title">
+  <div class="section-head">
+    <h2 id="connection-title">BENI 连接设置</h2>
+    <button id="close-connection" type="button" aria-label="关闭连接窗口">×</button>
+  </div>
+  <form id="connection-form">
+    <p id="link-stage" role="status">正在读取 SDK 连接状态</p>
+    <label for="connection-ip">BENI 的局域网 IPv4</label>
+    <input id="connection-ip" type="text" inputmode="decimal" maxlength="15" placeholder="例如 192.168.1.100" autocomplete="off" spellcheck="false">
+    <p class="connection-hint">留空时使用配对文件或现有配对记录中的地址。</p>
+    <label for="connection-file">Mondo App 配对凭据</label>
+    <input id="connection-file" type="file" accept=".json,application/json">
+    <p id="pairing-hint" class="connection-hint">不选文件时使用本机默认配对。</p>
+    <p id="connection-feedback" role="status" hidden></p>
+    <div class="connection-actions">
+      <button id="connect-device" class="start" type="submit">连接真机</button>
+      <button id="disconnect-device" type="button" aria-describedby="disconnect-hint" hidden>断开连接</button>
+    </div>
+    <p id="disconnect-hint" class="connection-hint" hidden>请先停止当前导航任务。</p>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "fps": 30,
+  "durationSeconds": 84.6,
+  "allowCustomDuration": true,
+  "maxOverlapFrames": 12,
+  "shots": [
+    {
+      "id": "hook",
+      "startFrame": 0,
+      "endFrame": 93,
+      "visualOwner": "field"
+    },
+    {
+      "id": "intent",
+      "startFrame": 93,
+      "endFrame": 189,
+      "visualOwner": "task"
+    },
+    {
+      "id": "agent",
+      "startFrame": 189,
+      "endFrame": 279,
+      "visualOwner": "archived task instruction"
+    },
+    {
+      "id": "trajectory",
+      "startFrame": 279,
+      "endFrame": 381,
+      "visualOwner": "round"
+    },
+    {
+      "id": "execute",
+      "startFrame": 381,
+      "endFrame": 477,
+      "visualOwner": "field"
+    },
+    {
+      "id": "review",
+      "startFrame": 477,
+      "endFrame": 558,
+      "visualOwner": "history"
+    },
+    {
+      "id": "full-replay",
+      "startFrame": 558,
+      "endFrame": 2433,
+      "visualOwner": "complete onboard, complete field and archived output"
+    },
+    {
+      "id": "close",
+      "startFrame": 2433,
+      "endFrame": 2538,
+      "visualOwner": "field"
+    }
+  ],
+  "alignment": {
+    "delayFrames": 372,
+    "holds": [
+      {
+        "sourceFrame": 230,
+        "frames": 63
+      },
+      {
+        "sourceFrame": 834,
+        "frames": 39
+      }
+    ],
+    "anchors": [
+      {
+        "label": "玻璃门槛",
+        "main": 16.55,
+        "field": 4.15
+      },
+      {
+        "label": "工位末端转弯",
+        "main": 32.7,
+        "field": 18.2
+      },
+      {
+        "label": "蓝色隔板",
+        "main": 38.5,
+        "field": 24
+      },
+      {
+        "label": "亮砖入口与灭火器",
+        "main": 55,
+        "field": 39.2
+      }
+    ]
+  }
+}
