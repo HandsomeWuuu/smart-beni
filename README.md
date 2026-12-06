@@ -2,9 +2,9 @@
 
 **扔掉你的遥控器和人物跟随，让 Beni 自主探索！**
 
-[![播放 Smart Beni 真机导航演示。主摄、现场跟拍、预测轨迹和 SDK 动作并排显示。](docs/media/replay.jpg)](https://handsomewuuu.github.io/smart-beni/)
+[![播放 Smart Beni 真机自主探索演示](docs/media/cover-landscape.jpg)](https://handsomewuuu.github.io/smart-beni/)
 
-**[▶ 播放完整演示 · 1 分 25 秒](https://handsomewuuu.github.io/smart-beni/)**　·　[下载 1080p MP4](https://raw.githubusercontent.com/HandsomeWuuu/smart-beni/main/docs/media/Beni-Explorer-v5.mp4?v=smart-beni)
+**[▶ 播放完整演示 · 1 分 25 秒](https://handsomewuuu.github.io/smart-beni/)**　·　[下载 1080p MP4](https://raw.githubusercontent.com/HandsomeWuuu/smart-beni/main/docs/media/Beni-Explorer-v5.mp4?v=privacy)
 
 给 Beni 一个目标，例如「找到茶水间，在门前停下」。导航台把主摄画面送给 Agent 或 LightNav-0.5，将决策转成 Beni SDK 摇杆指令，再用新画面继续导航。视频记录了其中一趟真机探索，保留六轮规划、六十个轨迹点和执行回报。这趟任务最终中止，录像保留了当时的结果。
 
