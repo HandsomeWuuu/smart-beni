@@ -141,7 +141,8 @@ const alignedViews={
 
 const guidedViews={
   ...alignedViews,
-  hook:()=> <FieldShot start={26} kicker="真机演示" title={"Beni\n自由探索导航"} detail="Agent × LightNav-0.5"/>,
+  hook:()=> <FieldShot start={26} kicker="Agent × LightNav-0.5" title="Smart Beni"
+    detail={<span style={{fontSize:46,lineHeight:1.4}}>扔掉你的遥控器和人物跟随，<br/><strong>让 Beni 自主探索！</strong></span>}/>,
   agent:()=> <Agent model="LightNav-0.5"/>,
   trajectory:()=> <Trajectory model="LightNav-0.5"/>,
   "full-replay":({graphicsOnly})=><FullReplay aligned guided graphicsOnly={graphicsOnly}/>,

@@ -91,6 +91,12 @@ def main():
             raise ValueError("旁白与分镜数量不一致")
         narration = []
         for line, beat in zip(lines, beats):
+            if guided and beat["id"] == "hook":
+                narration.append(("扔掉你的遥控器和人物跟随，让班尼自主探索！",
+                                  beat["startFrame"]/fps+.26, beats[1]["endFrame"]/fps-.15))
+                continue
+            if guided and beat["id"] == "intent":
+                continue
             if guided and beat["id"] == "full-replay":
                 for cue in json.loads((ROOT/"replay-guide.json").read_text()):
                     narration.append((cue["voice"], replay[0]+cue["start"]+.16, replay[0]+cue["end"]-.16))

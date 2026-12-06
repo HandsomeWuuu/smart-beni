@@ -42,7 +42,7 @@ def hold_at_landmarks(filters, stream, holds, fps):
 def guide_chapters(timeline, path):
     shots = {shot["id"]: shot["startFrame"] / timeline["fps"] for shot in timeline["shots"]}
     cues = json.loads((ROOT / "replay-guide.json").read_text())
-    chapters = [(0, "Agent 与 LightNav-0.5"), (shots["full-replay"], "完整回放 · 主摄输入")]
+    chapters = [(0, "Smart Beni · Agent 与 LightNav-0.5"), (shots["full-replay"], "完整回放 · 主摄输入")]
     chapters.extend((shots["full-replay"] + cue["start"], cue["label"]) for cue in cues[1:])
     chapters.append((shots["close"], "Beni 自由探索导航"))
     ends = [t for t, _ in chapters[1:]] + [timeline["durationSeconds"]]
